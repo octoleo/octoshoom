@@ -114,6 +114,7 @@ function toJsonArray() {
 
 # CLEANUP (always remove the temporary clone directories)
 # shellcheck disable=SC2317  # invoked through the EXIT trap
+# shellcheck disable=SC2329
 function cleanup() {
 	local dir
 	cd "$START_DIR" 2>/dev/null || true
