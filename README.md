@@ -21,6 +21,22 @@ Linted by [#ShellCheck](https://github.com/koalaman/shellcheck)
 
 OctoShoom ships an `action.yml`, so it can be used directly in a workflow. It only does one thing: clone the update server repositories over SSH, inject the hashes, commit and push. It does **not** set up Git for you — run [octoleo/git-user](https://github.com/octoleo/git-user) first; that action configures the Git identity, GPG signing, the SSH key and the known hosts, and OctoShoom simply uses them.
 
+## Ubuntu packages
+
+The [OctoLeo package feed](https://get.vastdevelopmentmethod.com/assets/install.html?owner=octoleo)
+serves stable releases for Ubuntu 24.04 (Noble) and 26.04 (Resolute) on AMD64.
+From a trusted checkout, run the feed setup once. It verifies the registry key
+against [.github/vdm-apt-fingerprint](.github/vdm-apt-fingerprint) and configures APT's `Signed-By` keyring.
+
+```bash
+sudo bash scripts/configure-vdm-apt.sh
+sudo apt update
+apt-cache policy octoshoom
+sudo apt install octoshoom
+sudo apt install --only-upgrade octoshoom
+sudo apt remove octoshoom
+```
+
 ## Quick start
 
 ```yaml
